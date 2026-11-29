@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LSP & Connector File Punching Portal | Private Limited</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-flex">
+      <div class="brand">
+        <span class="badge">LSP PORTAL</span>
+        <strong>Your Pvt Ltd Name</strong>
+      </div>
+      <nav class="nav-links">
+        <a href="#products">Loan Products</a>
+        <a href="#agent-punch">Agent File Punch</a>
+        <a href="#compliance">Compliance & Grievance</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Multi-Lender Loan Facilitation & Agent File Punching</h1>
+      <p>
+        Operating strictly as an authorized Lending Service Provider (LSP) through our Private Limited entity.
+        Direct bank-to-borrower/dealer disbursal, 61+ days tenure, APR transparency, and zero platform fee to borrowers.
+      </p>
+      <div class="hero-actions">
+        <a href="#agent-punch" class="btn btn-primary">Punch Agent File</a>
+        <a href="#compliance" class="btn btn-outline">Partner NBFCs & Rules</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-grid">
+    <!-- Products Overview -->
+    <section id="products" class="card">
+      <h2>Supported Loan & Card Categories</h2>
+      <div class="product-tags">
+        <span>Personal Loan</span>
+        <span>Business / MSME Loan</span>
+        <span>Home / LAP</span>
+        <span>Credit Cards / BNPL</span>
+        <span>New & Used Car Loan</span>
+        <span>New & Used Bike Loan</span>
+      </div>
+      <p class="muted">
+        Repayment tenure starts from 61+ days up to 60–84 months depending on product & lender policy.
+        Indicative APR range: 10% to 35% p.a. (final terms governed by partner Bank/NBFC KFS).
+      </p>
+    </section>
+
+    <!-- Agent File Punching Form -->
+    <section id="agent-punch" class="card">
+      <h2>Market Agent / Connector — File Punching</h2>
+      <p class="muted">
+        Agents punch verified customer leads/files here. Commission share is paid after lender/aggregator
+        payout settlement, subject to cooling-off & clawback rules.
+      </p>
+
+      <form id="agentFileForm" class="form-grid">
+        <div class="field">
+          <label for="agentName">Agent / Connector Full Name *</label>
+          <input type="text" id="agentName" required placeholder="e.g., Rajesh Kumar" />
+        </div>
+
+        <div class="field">
+          <label for="agentMobile">Agent Mobile (10-digit) *</label>
+          <input type="tel" id="agentMobile" pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210" />
+        </div>
+
+        <div class="field">
+          <label for="agentShare">Agreed Agent Commission Share (% of Net Payout) *</label>
+          <input type="number" id="agentShare" min="10" max="90" value="70" required />
+        </div>
+
+        <div class="field">
+          <label for="expectedLenderPayout">Estimated Lender Commission (₹) *</label>
+          <input type="number" id="expectedLenderPayout" min="500" value="10000" required />
+        </div>
+
+        <div class="field">
+          <label for="customerName">Customer Full Name (as per PAN) *</label>
+          <input type="text" id="customerName" required placeholder="Customer Name" />
+        </div>
+
+        <div class="field">
+          <label for="customerMobile">Customer Mobile (10-digit) *</label>
+          <input type="tel" id="customerMobile" pattern="[0-9]{10}" maxlength="10" required placeholder="9123456789" />
+        </div>
+
+        <div class="field">
+          <label for="customerPan">Customer PAN *</label>
+          <input type="text" id="customerPan" maxlength="10" style="text-transform:uppercase" required placeholder="ABCDE1234F" />
+        </div>
+
+        <div class="field">
+          <label for="loanProduct">Loan / Card Category *</label>
+          <select id="loanProduct" required>
+            <option value="Personal Loan">Personal Loan</option>
+            <option value="Business / MSME Loan">Business / MSME Loan</option>
+            <option value="Home / LAP">Home Loan / Loan Against Property</option>
+            <option value="Credit Card / BNPL">Credit Card / BNPL</option>
+            <option value="New Car Loan">New Car Loan</option>
+            <option value="Used Car Loan">Used / Old Car Loan</option>
+            <option value="New Bike Loan">New Bike / Two-Wheeler Loan</option>
+            <option value="Used Bike Loan">Used / Old Bike Loan</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="loanAmount">Required Loan Amount (₹) *</label>
+          <input type="number" id="loanAmount" min="10000" required placeholder="e.g., 500000" />
+        </div>
+
+        <div class="field" id="vehicleExtraField" style="display:none;">
+          <label for="rcOrDealer">Vehicle RC Number (for Used) or Dealer City (for New)</label>
+          <input type="text" id="rcOrDealer" placeholder="e.g., JH01AB1234 or Ranchi Dealer" />
+        </div>
+
+        <div class="field full-width consent-box">
+          <label class="checkbox-label">
+            <input type="checkbox" id="explicitConsent" required />
+            <span>
+              I confirm explicit borrower consent has been obtained for bureau soft check, KYC & loan data sharing
+              with partner RBI-registered Banks/NBFCs, and I accept the Connector Payout & Clawback Policy.
+            </span>
+          </label>
+        </div>
+
+        <div class="field full-width payout-preview" id="payoutPreview">
+          Estimated Agent Gross Share (70% of ₹10,000): <strong>₹7,000</strong> (before applicable TDS / clawback if any)
+        </div>
+
+        <div class="field full-width">
+          <button type="submit" class="btn btn-primary">Submit File to Queue</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Punched Files Tracker -->
+    <section class="card">
+      <h2>Punched Files & Commission Tracker (Local Preview)</h2>
+      <div id="filesList" class="files-list">
+        <p class="muted">No files punched yet. Submit the form above to test.</p>
+      </div>
+    </section>
+
+    <!-- Compliance & Grievance -->
+    <section id="compliance" class="card">
+      <h2>RBI & Play Store Compliance Disclosure</h2>
+      <ul class="policy-list">
+        <li><strong>LSP Status:</strong> Registered Private Limited entity acting solely as a Lending Service Provider / Loan Aggregator.</li>
+        <li><strong>Zero Prohibited Permissions:</strong> No access to Contacts, Call Logs, Gallery/Photos, or Precise Location.</li>
+        <li><strong>Direct Disbursal:</strong> Funds are disbursed directly by partner Regulated Entities (Banks/NBFCs) to borrower/dealer accounts.</li>
+        <li><strong>Grievance Redressal Officer:</strong> [Officer Name] | grievance@yourdomain.in | +91-XXXXXXXXXX | [Registered Office Address, India].</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
