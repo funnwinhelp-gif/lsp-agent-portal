@@ -3,98 +3,126 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LSP & Connector File Punching Portal | Private Limited</title>
+  <title>Adijhar Finance | Adijhar Partner Desk (Adijhar India Private Limited)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container nav-flex">
       <div class="brand">
-        <span class="badge">LSP PORTAL</span>
-        <strong>Your Pvt Ltd Name</strong>
+        <div class="logo-mark">AF</div>
+        <div>
+          <div class="brand-title">Adijhar Finance</div>
+          <div class="brand-sub">adijhar.com • Adijhar India Private Limited</div>
+        </div>
       </div>
       <nav class="nav-links">
-        <a href="#products">Loan Products</a>
-        <a href="#agent-punch">Agent File Punch</a>
-        <a href="#compliance">Compliance & Grievance</a>
+        <a href="#products">Products</a>
+        <a href="#partner-desk">Adijhar Partner Desk</a>
+        <a href="#ledger">File Tracker</a>
+        <a href="#compliance">Compliance</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="container">
-      <h1>Multi-Lender Loan Facilitation & Agent File Punching</h1>
+    <div class="container hero-inner">
+      <span class="eyebrow">AUTHORIZED LENDING SERVICE PROVIDER (LSP)</span>
+      <h1>Multi-Lender Loan Facilitation &amp; Adijhar Partner Desk</h1>
       <p>
-        Operating strictly as an authorized Lending Service Provider (LSP) through our Private Limited entity.
-        Direct bank-to-borrower/dealer disbursal, 61+ days tenure, APR transparency, and zero platform fee to borrowers.
+        Finance vertical of <strong>Adijhar India Private Limited</strong> (<strong>adijhar.com</strong>).
+        Direct bank/NBFC disbursal, 61+ days tenure, transparent APR, zero borrower platform fee, and
+        admin-controlled connector payouts.
       </p>
       <div class="hero-actions">
-        <a href="#agent-punch" class="btn btn-primary">Punch Agent File</a>
-        <a href="#compliance" class="btn btn-outline">Partner NBFCs & Rules</a>
+        <a href="#partner-desk" class="btn btn-gold">Punch File on Partner Desk</a>
+        <a href="#compliance" class="btn btn-ghost">RBI &amp; Play Store Disclosures</a>
       </div>
     </div>
   </section>
 
   <main class="container main-grid">
-    <!-- Products Overview -->
+    <!-- Portfolio & Terms Overview -->
     <section id="products" class="card">
-      <h2>Supported Loan & Card Categories</h2>
-      <div class="product-tags">
-        <span>Personal Loan</span>
-        <span>Business / MSME Loan</span>
-        <span>Home / LAP</span>
-        <span>Credit Cards / BNPL</span>
-        <span>New & Used Car Loan</span>
-        <span>New & Used Bike Loan</span>
+      <div class="section-head">
+        <div>
+          <span class="tag-label">PORTFOLIO</span>
+          <h2>Supported Credit &amp; Vehicle Loan Products</h2>
+        </div>
+      </div>
+      <div class="product-grid">
+        <div class="prod-chip">Personal Loan</div>
+        <div class="prod-chip">Business / MSME Loan</div>
+        <div class="prod-chip">Home / Loan Against Property</div>
+        <div class="prod-chip">Credit Cards / BNPL</div>
+        <div class="prod-chip">New &amp; Used Car Loan</div>
+        <div class="prod-chip">New &amp; Used Bike Loan</div>
       </div>
       <p class="muted">
-        Repayment tenure starts from 61+ days up to 60–84 months depending on product & lender policy.
-        Indicative APR range: 10% to 35% p.a. (final terms governed by partner Bank/NBFC KFS).
+        Repayment tenure starts from 61+ days up to 60–84 months depending on product &amp; lender policy.
+        Indicative APR range: 10% to 35% p.a. Final sanction, Key Fact Statement (KFS), and direct disbursal
+        are executed solely by partner RBI-registered Banks/NBFCs.
       </p>
     </section>
 
-    <!-- Agent File Punching Form -->
-    <section id="agent-punch" class="card">
-      <h2>Market Agent / Connector — File Punching</h2>
+    <!-- Adijhar Partner Desk File Punching -->
+    <section id="partner-desk" class="card">
+      <div class="section-head">
+        <div>
+          <span class="tag-label">CONNECTOR &amp; FILE PUNCHING</span>
+          <h2>Adijhar Partner Desk — File Punching &amp; Admin Commission Control</h2>
+        </div>
+      </div>
       <p class="muted">
-        Agents punch verified customer leads/files here. Commission share is paid after lender/aggregator
-        payout settlement, subject to cooling-off & clawback rules.
+        Agents punch customer files here with explicit borrower consent. Whatever commission you set below
+        (exact ₹ amount or % of loan) is recorded as the exact payable commission for that file.
       </p>
 
-      <form id="agentFileForm" class="form-grid">
+      <form id="partnerFileForm" class="form-grid">
         <div class="field">
-          <label for="agentName">Agent / Connector Full Name *</label>
-          <input type="text" id="agentName" required placeholder="e.g., Rajesh Kumar" />
+          <label for="agentName">Partner / Agent Full Name *</label>
+          <input type="text" id="agentName" required placeholder="e.g., Manoj Verma" />
         </div>
 
         <div class="field">
-          <label for="agentMobile">Agent Mobile (10-digit) *</label>
-          <input type="tel" id="agentMobile" pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210" />
+          <label for="agentMobile">Partner Mobile (10-digit) *</label>
+          <input
+            type="tel"
+            id="agentMobile"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+            placeholder="9876543210"
+          />
         </div>
 
         <div class="field">
-          <label for="agentShare">Agreed Agent Commission Share (% of Net Payout) *</label>
-          <input type="number" id="agentShare" min="10" max="90" value="70" required />
-        </div>
-
-        <div class="field">
-          <label for="expectedLenderPayout">Estimated Lender Commission (₹) *</label>
-          <input type="number" id="expectedLenderPayout" min="500" value="10000" required />
-        </div>
-
-        <div class="field">
-          <label for="customerName">Customer Full Name (as per PAN) *</label>
-          <input type="text" id="customerName" required placeholder="Customer Name" />
+          <label for="customerName">Customer Name (as per PAN) *</label>
+          <input type="text" id="customerName" required placeholder="Customer Full Name" />
         </div>
 
         <div class="field">
           <label for="customerMobile">Customer Mobile (10-digit) *</label>
-          <input type="tel" id="customerMobile" pattern="[0-9]{10}" maxlength="10" required placeholder="9123456789" />
+          <input
+            type="tel"
+            id="customerMobile"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+            placeholder="9123456789"
+          />
         </div>
 
         <div class="field">
           <label for="customerPan">Customer PAN *</label>
-          <input type="text" id="customerPan" maxlength="10" style="text-transform:uppercase" required placeholder="ABCDE1234F" />
+          <input
+            type="text"
+            id="customerPan"
+            maxlength="10"
+            style="text-transform: uppercase;"
+            required
+            placeholder="ABCDE1234F"
+          />
         </div>
 
         <div class="field">
@@ -112,55 +140,143 @@
         </div>
 
         <div class="field">
-          <label for="loanAmount">Required Loan Amount (₹) *</label>
-          <input type="number" id="loanAmount" min="10000" required placeholder="e.g., 500000" />
+          <label for="loanAmount">Loan Amount Required (₹) *</label>
+          <input
+            type="number"
+            id="loanAmount"
+            min="10000"
+            required
+            placeholder="e.g., 500000"
+          />
         </div>
 
-        <div class="field" id="vehicleExtraField" style="display:none;">
-          <label for="rcOrDealer">Vehicle RC Number (for Used) or Dealer City (for New)</label>
-          <input type="text" id="rcOrDealer" placeholder="e.g., JH01AB1234 or Ranchi Dealer" />
+        <div class="field" id="vehicleExtraField" style="display: none;">
+          <label for="rcOrDealer">Vehicle RC No. (Used) / Dealer &amp; City (New)</label>
+          <input
+            type="text"
+            id="rcOrDealer"
+            placeholder="e.g., JH01CX4521 or Authorized Dealer City"
+          />
         </div>
 
-        <div class="field full-width consent-box">
+        <!-- Admin Exact Commission Control -->
+        <div class="admin-commission-box full-width">
+          <div class="admin-box-header">
+            <strong>Admin Commission Control (Exact Payout You Set)</strong>
+            <span class="admin-badge">ADMIN OVERRIDE ACTIVE</span>
+          </div>
+
+          <div class="commission-controls">
+            <div class="field">
+              <label for="commissionMode">Set Commission By</label>
+              <select id="commissionMode">
+                <option value="FIXED_AMOUNT">Exact Fixed Amount (₹)</option>
+                <option value="PERCENT_OF_LOAN">Percentage of Loan Amount (%)</option>
+              </select>
+            </div>
+
+            <div class="field" id="fixedAmountGroup">
+              <label for="exactCommissionAmount">Exact Agent Commission to Give (₹) *</label>
+              <input
+                type="number"
+                id="exactCommissionAmount"
+                min="0"
+                value="5500"
+                required
+              />
+            </div>
+
+            <div class="field" id="percentGroup" style="display: none;">
+              <label for="commissionPercent">Commission Percentage of Loan (%) *</label>
+              <input
+                type="number"
+                id="commissionPercent"
+                min="0"
+                max="25"
+                step="0.1"
+                value="1.2"
+              />
+            </div>
+          </div>
+
+          <div class="commission-summary" id="commissionSummary">
+            Set Commission for This File: <strong>₹5,500</strong> (Exact fixed payout set by Admin — paid post lender settlement, subject to TDS/clawback)
+          </div>
+        </div>
+
+        <div class="field full-width">
           <label class="checkbox-label">
             <input type="checkbox" id="explicitConsent" required />
             <span>
-              I confirm explicit borrower consent has been obtained for bureau soft check, KYC & loan data sharing
-              with partner RBI-registered Banks/NBFCs, and I accept the Connector Payout & Clawback Policy.
+              I confirm explicit borrower consent for credit bureau soft check, KYC &amp; application sharing
+              with partner RBI-registered Banks/NBFCs, and acceptance of Adijhar Finance Connector Payout &amp;
+              Clawback Terms (cooling-off cancellation / FPD adjustments).
             </span>
           </label>
         </div>
 
-        <div class="field full-width payout-preview" id="payoutPreview">
-          Estimated Agent Gross Share (70% of ₹10,000): <strong>₹7,000</strong> (before applicable TDS / clawback if any)
-        </div>
-
         <div class="field full-width">
-          <button type="submit" class="btn btn-primary">Submit File to Queue</button>
+          <button type="submit" class="btn btn-gold">Punch File to Adijhar Partner Desk</button>
         </div>
       </form>
     </section>
 
     <!-- Punched Files Tracker -->
-    <section class="card">
-      <h2>Punched Files & Commission Tracker (Local Preview)</h2>
+    <section id="ledger" class="card">
+      <div class="section-head">
+        <div>
+          <span class="tag-label">LIVE LEDGER</span>
+          <h2>Punched Files &amp; Set Commission Tracker</h2>
+        </div>
+      </div>
       <div id="filesList" class="files-list">
-        <p class="muted">No files punched yet. Submit the form above to test.</p>
+        <p class="muted">No files punched yet. Punch a file above to see it in the tracker.</p>
       </div>
     </section>
 
-    <!-- Compliance & Grievance -->
+    <!-- RBI & Play Store Compliance -->
     <section id="compliance" class="card">
-      <h2>RBI & Play Store Compliance Disclosure</h2>
+      <div class="section-head">
+        <div>
+          <span class="tag-label">GOVERNANCE</span>
+          <h2>Adijhar India Private Limited — RBI &amp; Play Store Compliance</h2>
+        </div>
+      </div>
       <ul class="policy-list">
-        <li><strong>LSP Status:</strong> Registered Private Limited entity acting solely as a Lending Service Provider / Loan Aggregator.</li>
-        <li><strong>Zero Prohibited Permissions:</strong> No access to Contacts, Call Logs, Gallery/Photos, or Precise Location.</li>
-        <li><strong>Direct Disbursal:</strong> Funds are disbursed directly by partner Regulated Entities (Banks/NBFCs) to borrower/dealer accounts.</li>
-        <li><strong>Grievance Redressal Officer:</strong> [Officer Name] | grievance@yourdomain.in | +91-XXXXXXXXXX | [Registered Office Address, India].</li>
+        <li>
+          <strong>Entity &amp; Brand:</strong> Operated by <strong>Adijhar India Private Limited</strong>
+          (brand: <strong>adijhar.com</strong>; loan vertical: <strong>Adijhar Finance</strong>) as a
+          Lending Service Provider (LSP).
+        </li>
+        <li>
+          <strong>Zero Prohibited Permissions:</strong> Strictly zero access to Contacts, Call Logs,
+          Gallery/Photos, or Precise Location.
+        </li>
+        <li>
+          <strong>Direct Disbursal &amp; Zero Borrower Fee:</strong> Direct lender-to-borrower/dealer
+          disbursal; zero platform fee charged to loan applicants.
+        </li>
+        <li>
+          <strong>Payout &amp; Clawback Policy:</strong> Partner commissions are settled post lender/aggregator
+          payout realization and are subject to applicable TDS and cooling-off/clawback rules.
+        </li>
+        <li>
+          <strong>Grievance Redressal Officer:</strong> [Officer Name] | grievance@adijhar.com |
+          +91-XXXXXXXXXX | [Registered Office Address, India].
+        </li>
       </ul>
     </section>
   </main>
 
+  <footer class="footer">
+    <div class="container footer-flex">
+      <span>© Adijhar India Private Limited (adijhar.com) • Adijhar Finance</span>
+      <span>61+ Days Tenure • Indicative APR 10%–35% p.a.</span>
+    </div>
+  </footer>
+
+  <!-- Zaroori ho to apna live backend URL yahan set karein -->
+  <!-- <script>window.ADIJHAR_API_URL = "https://your-backend-url.onrender.com";</script> -->
   <script src="app.js"></script>
 </body>
 </html>
