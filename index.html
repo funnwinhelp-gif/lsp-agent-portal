@@ -7,42 +7,249 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Top Corporate Header -->
   <header class="topbar">
     <div class="container nav-flex">
       <div class="brand">
-        <div class="logo-mark">AF</div>
+        <button
+          type="button"
+          id="afLogoTrigger"
+          class="logo-mark"
+          title="Adijhar Finance"
+          aria-label="Adijhar Finance Brand Logo"
+        >
+          <img
+            id="brandLogoImg"
+            src="logo.png"
+            alt="Adijhar Logo"
+            class="brand-logo-img"
+          />
+          <span id="brandLogoFallback" class="logo-fallback">ADIJHAR</span>
+        </button>
         <div>
           <div class="brand-title">Adijhar Finance</div>
           <div class="brand-sub">adijhar.com • Adijhar India Private Limited</div>
         </div>
       </div>
+
       <nav class="nav-links">
+        <a href="#team-showcase">Advisory Desk</a>
+        <a href="#our-partners">Our Partners</a>
         <a href="#products">Products</a>
         <a href="#partner-desk">Adijhar Partner Desk</a>
-        <a href="#ledger">File Tracker</a>
         <a href="#compliance">Compliance</a>
       </nav>
     </div>
   </header>
 
+  <!-- Hero Section -->
   <section class="hero">
-    <div class="container hero-inner">
-      <span class="eyebrow">AUTHORIZED LENDING SERVICE PROVIDER (LSP)</span>
-      <h1>Multi-Lender Loan Facilitation &amp; Adijhar Partner Desk</h1>
-      <p>
-        Finance vertical of <strong>Adijhar India Private Limited</strong> (<strong>adijhar.com</strong>).
-        Direct bank/NBFC disbursal, 61+ days tenure, transparent APR, zero borrower platform fee, and
-        admin-controlled connector payouts.
-      </p>
-      <div class="hero-actions">
-        <a href="#partner-desk" class="btn btn-gold">Punch File on Partner Desk</a>
-        <a href="#compliance" class="btn btn-ghost">RBI &amp; Play Store Disclosures</a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">AUTHORIZED LENDING SERVICE PROVIDER (LSP)</span>
+        <h1>Multi-Lender Loan Facilitation &amp; Adijhar Partner Desk</h1>
+        <p>
+          Finance vertical of <strong>Adijhar India Private Limited</strong> (<strong>adijhar.com</strong>).
+          Direct bank/NBFC disbursal, 61+ days tenure, transparent APR, zero borrower platform fee, and
+          verified partner file punching with Employee ID tracking.
+        </p>
+        <div class="hero-actions">
+          <a href="#partner-desk" class="btn btn-gold">Partner Sign Up / Sign In</a>
+          <a href="#compliance" class="btn btn-ghost">RBI &amp; Play Store Disclosures</a>
+        </div>
+      </div>
+
+      <!-- Branded Team Showcase (Male & Female Advisors in Adijhar Apparel) -->
+      <div id="team-showcase" class="team-showcase-card">
+        <div class="showcase-badge">ADIJHAR FINANCE ADVISORY TEAM</div>
+        <div class="team-photos-row">
+          <figure class="advisor-card">
+            <img
+              src="team-male.png"
+              alt="Adijhar Finance Relationship Executive"
+              class="advisor-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <div class="advisor-fallback">AF</div>
+            <figcaption>
+              <strong>Credit &amp; Vehicle Desk</strong>
+              <span>Personal, MSME &amp; Auto Loans</span>
+            </figcaption>
+          </figure>
+
+          <figure class="advisor-card">
+            <img
+              src="team-female.png"
+              alt="Adijhar Finance Partner Support Executive"
+              class="advisor-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <div class="advisor-fallback">AF</div>
+            <figcaption>
+              <strong>Partner &amp; Home Loan Desk</strong>
+              <span>LAP, Cards &amp; Connector Support</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Lending & Banking Partners (Smooth Slow Side-Scroll) -->
+  <section id="our-partners" class="partners-strip-section">
+    <div class="container">
+      <div class="partners-header">
+        <span class="tag-label">BANKING &amp; NBFC NETWORK</span>
+        <h2>Our Lending &amp; Financial Partners</h2>
+      </div>
+    </div>
+    <div class="marquee-wrapper" aria-label="Our Lending Partners">
+      <div class="marquee-track">
+        <div class="partner-pill">HDFC Bank</div>
+        <div class="partner-pill">ICICI Bank</div>
+        <div class="partner-pill">Axis Bank</div>
+        <div class="partner-pill">Kotak Mahindra Bank</div>
+        <div class="partner-pill">IDFC FIRST Bank</div>
+        <div class="partner-pill">Bajaj Finserv</div>
+        <div class="partner-pill">Tata Capital</div>
+        <div class="partner-pill">Poonawalla Fincorp</div>
+        <div class="partner-pill">Cholamandalam Finance</div>
+        <div class="partner-pill">Hero FinCorp</div>
+        <div class="partner-pill">TVS Credit</div>
+        <div class="partner-pill">Shriram Finance</div>
+        <div class="partner-pill">L&amp;T Finance</div>
+        <div class="partner-pill">KrazyBee Services</div>
+        <!-- Duplicate set for seamless continuous slow scroll -->
+        <div class="partner-pill">HDFC Bank</div>
+        <div class="partner-pill">ICICI Bank</div>
+        <div class="partner-pill">Axis Bank</div>
+        <div class="partner-pill">Kotak Mahindra Bank</div>
+        <div class="partner-pill">IDFC FIRST Bank</div>
+        <div class="partner-pill">Bajaj Finserv</div>
+        <div class="partner-pill">Tata Capital</div>
+        <div class="partner-pill">Poonawalla Fincorp</div>
+        <div class="partner-pill">Cholamandalam Finance</div>
+        <div class="partner-pill">Hero FinCorp</div>
+        <div class="partner-pill">TVS Credit</div>
+        <div class="partner-pill">Shriram Finance</div>
+        <div class="partner-pill">L&amp;T Finance</div>
+        <div class="partner-pill">KrazyBee Services</div>
       </div>
     </div>
   </section>
 
   <main class="container main-grid">
-    <!-- Portfolio & Terms Overview -->
+    <!-- Hidden Admin Control Panel (Unlocked ONLY via 5 taps on top-left brand logo) -->
+    <section id="adminControlPanel" class="card admin-panel is-hidden">
+      <div class="admin-box-header">
+        <div class="admin-header-left">
+          <strong>Adijhar Admin Control Center</strong>
+          <span class="admin-badge">PRIVATE ADMIN MODE</span>
+        </div>
+        <button type="button" id="hideAdminBtn" class="btn-hide-admin">Hide Admin</button>
+      </div>
+
+      <!-- 1. Brand Logo Upload & Save -->
+      <div class="admin-sub-card">
+        <div class="admin-logo-bar">
+          <div class="logo-preview-group">
+            <img
+              id="adminLogoPreview"
+              src="logo.png"
+              alt="Brand Logo Preview"
+              class="admin-logo-preview"
+            />
+            <div>
+              <div class="logo-bar-title">1. Portal Brand Logo (Upload &amp; Save)</div>
+              <div id="logoSaveStatus" class="logo-bar-sub">Active logo: logo.png</div>
+            </div>
+          </div>
+          <div class="logo-actions">
+            <label for="logoUploadInput" class="btn-logo-secondary">Choose Logo</label>
+            <input
+              type="file"
+              id="logoUploadInput"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              style="display: none;"
+            />
+            <button type="button" id="saveLogoBtn" class="btn-logo-save">Save Logo</button>
+            <button type="button" id="resetLogoBtn" class="btn-hide-admin">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Search Agent / Employee by Employee ID -->
+      <div class="admin-sub-card">
+        <div class="sub-card-title">2. Search Agent / Employee by Employee ID</div>
+        <div class="search-row">
+          <input
+            type="text"
+            id="adminEmployeeSearchInput"
+            placeholder="Enter Employee ID (e.g., AF-EMP-1001)"
+          />
+          <button type="button" id="adminSearchBtn" class="btn btn-gold">Search ID</button>
+        </div>
+        <div id="adminEmployeeSearchResult" class="search-result-box">
+          Enter an Employee ID above to view full KYC profile, bank details, and punched files.
+        </div>
+      </div>
+
+      <!-- 3. Admin Commission Control -->
+      <div class="admin-sub-card">
+        <div class="sub-card-title">3. Admin Commission Control (Exact Payout You Set)</div>
+        <div class="commission-controls">
+          <div class="field">
+            <label for="commissionMode">Set Commission By</label>
+            <select id="commissionMode">
+              <option value="FIXED_AMOUNT">Exact Fixed Amount (₹)</option>
+              <option value="PERCENT_OF_LOAN">Percentage of Loan Amount (%)</option>
+            </select>
+          </div>
+
+          <div class="field" id="fixedAmountGroup">
+            <label for="exactCommissionAmount">Exact Agent Commission to Give (₹) *</label>
+            <input type="number" id="exactCommissionAmount" min="0" value="5500" />
+          </div>
+
+          <div class="field" id="percentGroup" style="display: none;">
+            <label for="commissionPercent">Commission Percentage of Loan (%) *</label>
+            <input type="number" id="commissionPercent" min="0" max="25" step="0.1" value="1.2" />
+          </div>
+        </div>
+        <div class="commission-summary" id="commissionSummary">
+          Set Commission for Next Punched File: <strong>₹5,500</strong> (Exact amount set by Admin)
+        </div>
+      </div>
+
+      <!-- 4. Grievance Redressal Officer Live Updater -->
+      <div class="admin-sub-card">
+        <div class="sub-card-title">4. Grievance Redressal Officer (Updates Live on Website)</div>
+        <form id="grievanceAdminForm" class="form-grid">
+          <div class="field">
+            <label for="adminOfficerName">Officer Full Name *</label>
+            <input type="text" id="adminOfficerName" required placeholder="e.g., Nodal Grievance Officer" />
+          </div>
+          <div class="field">
+            <label for="adminOfficerEmail">Grievance Email *</label>
+            <input type="email" id="adminOfficerEmail" required placeholder="grievance@adijhar.com" />
+          </div>
+          <div class="field">
+            <label for="adminOfficerPhone">Grievance Contact Phone *</label>
+            <input type="text" id="adminOfficerPhone" required placeholder="+91-XXXXXXXXXX" />
+          </div>
+          <div class="field">
+            <label for="adminOfficerAddress">Registered Office Address (India) *</label>
+            <input type="text" id="adminOfficerAddress" required placeholder="Ranchi, Jharkhand, India" />
+          </div>
+          <div class="field full-width">
+            <button type="submit" class="btn-logo-save">Save &amp; Publish Grievance Details</button>
+            <span id="grievanceSaveMsg" class="logo-bar-sub" style="margin-left: 8px;"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Supported Products -->
     <section id="products" class="card">
       <div class="section-head">
         <div>
@@ -65,180 +272,232 @@
       </p>
     </section>
 
-    <!-- Adijhar Partner Desk File Punching -->
+    <!-- Adijhar Partner Desk: Sign Up / Sign In OR Logged-in Agent Profile & Dashboard -->
     <section id="partner-desk" class="card">
       <div class="section-head">
         <div>
-          <span class="tag-label">CONNECTOR &amp; FILE PUNCHING</span>
-          <h2>Adijhar Partner Desk — File Punching &amp; Admin Commission Control</h2>
+          <span class="tag-label">CONNECTOR &amp; EMPLOYEE PORTAL</span>
+          <h2>Adijhar Partner Desk — Agent Sign Up, Login &amp; File Punching</h2>
         </div>
       </div>
-      <p class="muted">
-        Agents punch customer files here with explicit borrower consent. Whatever commission you set below
-        (exact ₹ amount or % of loan) is recorded as the exact payable commission for that file.
-      </p>
 
-      <form id="partnerFileForm" class="form-grid">
-        <div class="field">
-          <label for="agentName">Partner / Agent Full Name *</label>
-          <input type="text" id="agentName" required placeholder="e.g., Manoj Verma" />
+      <!-- AUTH VIEW (Shown when Agent is NOT logged in) -->
+      <div id="agentAuthSection">
+        <div class="auth-tabs">
+          <button type="button" id="tabSignInBtn" class="auth-tab active">Agent Sign In</button>
+          <button type="button" id="tabSignUpBtn" class="auth-tab">New Agent Sign Up (One-Time KYC)</button>
         </div>
 
-        <div class="field">
-          <label for="agentMobile">Partner Mobile (10-digit) *</label>
-          <input
-            type="tel"
-            id="agentMobile"
-            pattern="[0-9]{10}"
-            maxlength="10"
-            required
-            placeholder="9876543210"
-          />
-        </div>
+        <div id="authFeedback" class="feedback-banner is-hidden"></div>
 
-        <div class="field">
-          <label for="customerName">Customer Name (as per PAN) *</label>
-          <input type="text" id="customerName" required placeholder="Customer Full Name" />
-        </div>
+        <!-- Sign In Form -->
+        <form id="agentSignInForm" class="form-grid">
+          <div class="field">
+            <label for="loginIdentifier">Employee ID / Mobile / Email *</label>
+            <input
+              type="text"
+              id="loginIdentifier"
+              required
+              placeholder="e.g., AF-EMP-1001 or 9876543210"
+            />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password *</label>
+            <input type="password" id="loginPassword" required placeholder="Enter your password" />
+          </div>
+          <div class="field full-width">
+            <button type="submit" class="btn btn-gold">Sign In to Partner Dashboard</button>
+          </div>
+        </form>
 
-        <div class="field">
-          <label for="customerMobile">Customer Mobile (10-digit) *</label>
-          <input
-            type="tel"
-            id="customerMobile"
-            pattern="[0-9]{10}"
-            maxlength="10"
-            required
-            placeholder="9123456789"
-          />
-        </div>
-
-        <div class="field">
-          <label for="customerPan">Customer PAN *</label>
-          <input
-            type="text"
-            id="customerPan"
-            maxlength="10"
-            style="text-transform: uppercase;"
-            required
-            placeholder="ABCDE1234F"
-          />
-        </div>
-
-        <div class="field">
-          <label for="loanProduct">Loan / Card Category *</label>
-          <select id="loanProduct" required>
-            <option value="Personal Loan">Personal Loan</option>
-            <option value="Business / MSME Loan">Business / MSME Loan</option>
-            <option value="Home / LAP">Home Loan / Loan Against Property</option>
-            <option value="Credit Card / BNPL">Credit Card / BNPL</option>
-            <option value="New Car Loan">New Car Loan</option>
-            <option value="Used Car Loan">Used / Old Car Loan</option>
-            <option value="New Bike Loan">New Bike / Two-Wheeler Loan</option>
-            <option value="Used Bike Loan">Used / Old Bike Loan</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="loanAmount">Loan Amount Required (₹) *</label>
-          <input
-            type="number"
-            id="loanAmount"
-            min="10000"
-            required
-            placeholder="e.g., 500000"
-          />
-        </div>
-
-        <div class="field" id="vehicleExtraField" style="display: none;">
-          <label for="rcOrDealer">Vehicle RC No. (Used) / Dealer &amp; City (New)</label>
-          <input
-            type="text"
-            id="rcOrDealer"
-            placeholder="e.g., JH01CX4521 or Authorized Dealer City"
-          />
-        </div>
-
-        <!-- Admin Exact Commission Control -->
-        <div class="admin-commission-box full-width">
-          <div class="admin-box-header">
-            <strong>Admin Commission Control (Exact Payout You Set)</strong>
-            <span class="admin-badge">ADMIN OVERRIDE ACTIVE</span>
+        <!-- One-Time Sign Up Form -->
+        <form id="agentSignUpForm" class="form-grid is-hidden">
+          <div class="field">
+            <label for="regFullName">Full Name (as per PAN &amp; Aadhaar) *</label>
+            <input type="text" id="regFullName" required placeholder="e.g., Manoj Verma" />
           </div>
 
-          <div class="commission-controls">
-            <div class="field">
-              <label for="commissionMode">Set Commission By</label>
-              <select id="commissionMode">
-                <option value="FIXED_AMOUNT">Exact Fixed Amount (₹)</option>
-                <option value="PERCENT_OF_LOAN">Percentage of Loan Amount (%)</option>
-              </select>
-            </div>
-
-            <div class="field" id="fixedAmountGroup">
-              <label for="exactCommissionAmount">Exact Agent Commission to Give (₹) *</label>
-              <input
-                type="number"
-                id="exactCommissionAmount"
-                min="0"
-                value="5500"
-                required
-              />
-            </div>
-
-            <div class="field" id="percentGroup" style="display: none;">
-              <label for="commissionPercent">Commission Percentage of Loan (%) *</label>
-              <input
-                type="number"
-                id="commissionPercent"
-                min="0"
-                max="25"
-                step="0.1"
-                value="1.2"
-              />
-            </div>
+          <div class="field">
+            <label for="regMobile">Mobile Number (10-digit, Unique) *</label>
+            <input
+              type="tel"
+              id="regMobile"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              required
+              placeholder="9876543210"
+            />
           </div>
 
-          <div class="commission-summary" id="commissionSummary">
-            Set Commission for This File: <strong>₹5,500</strong> (Exact fixed payout set by Admin — paid post lender settlement, subject to TDS/clawback)
+          <div class="field">
+            <label for="regEmail">Email ID (Unique) *</label>
+            <input type="email" id="regEmail" required placeholder="agent@example.com" />
+          </div>
+
+          <div class="field">
+            <label for="regCity">City &amp; State *</label>
+            <input type="text" id="regCity" required placeholder="e.g., Ranchi, Jharkhand" />
+          </div>
+
+          <div class="field">
+            <label for="regPan">PAN Card Number (Unique, One-Time) *</label>
+            <input
+              type="text"
+              id="regPan"
+              maxlength="10"
+              style="text-transform: uppercase;"
+              required
+              placeholder="ABCDE1234F"
+            />
+          </div>
+
+          <div class="field">
+            <label for="regAadhaarLast4">Aadhaar Verification Ref / Last 4 Digits (Unique) *</label>
+            <input
+              type="text"
+              id="regAadhaarLast4"
+              maxlength="12"
+              required
+              placeholder="Last 4 digits or DigiLocker Ref ID"
+            />
+          </div>
+
+          <div class="field">
+            <label for="regBankUpi">Bank Account / UPI ID (For Commission Payout) *</label>
+            <input type="text" id="regBankUpi" required placeholder="Account No + IFSC or UPI ID" />
+          </div>
+
+          <div class="field">
+            <label for="regPassword">Create Password (Min 6 chars) *</label>
+            <input type="password" id="regPassword" minlength="6" required placeholder="Create password" />
+          </div>
+
+          <div class="field full-width">
+            <label class="checkbox-label">
+              <input type="checkbox" id="regTermsCheck" required />
+              <span>
+                I confirm my KYC details are genuine. I understand one person can register only once on
+                Adijhar Partner Desk and my generated Employee ID will be used for all file tracking &amp; payouts.
+              </span>
+            </label>
+          </div>
+
+          <div class="field full-width">
+            <button type="submit" class="btn btn-gold">Complete Sign Up &amp; Generate Employee ID</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- LOGGED-IN AGENT PROFILE + DASHBOARD VIEW -->
+      <div id="agentDashboardSection" class="is-hidden">
+        <!-- Agent Profile Card -->
+        <div class="agent-profile-banner">
+          <div>
+            <span class="emp-id-pill" id="dashEmployeeId">EMPLOYEE ID: AF-EMP-1001</span>
+            <h3 id="dashAgentName" class="dash-name">Agent Name</h3>
+            <p id="dashAgentMeta" class="dash-meta">Mobile • Email • City • PAN</p>
+            <p id="dashAgentBank" class="dash-meta">Payout Account: —</p>
+          </div>
+          <button type="button" id="agentLogoutBtn" class="btn-hide-admin">Sign Out</button>
+        </div>
+
+        <!-- Punch New Customer File -->
+        <h3 class="sub-section-heading">Punch New Loan / Card File</h3>
+        <form id="partnerFileForm" class="form-grid">
+          <div class="field">
+            <label for="customerName">Customer Name (as per PAN) *</label>
+            <input type="text" id="customerName" required placeholder="Customer Full Name" />
+          </div>
+
+          <div class="field">
+            <label for="customerMobile">Customer Mobile (10-digit) *</label>
+            <input
+              type="tel"
+              id="customerMobile"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              required
+              placeholder="9123456789"
+            />
+          </div>
+
+          <div class="field">
+            <label for="customerPan">Customer PAN *</label>
+            <input
+              type="text"
+              id="customerPan"
+              maxlength="10"
+              style="text-transform: uppercase;"
+              required
+              placeholder="ABCDE1234F"
+            />
+          </div>
+
+          <div class="field">
+            <label for="loanProduct">Loan / Card Category *</label>
+            <select id="loanProduct" required>
+              <option value="Personal Loan">Personal Loan</option>
+              <option value="Business / MSME Loan">Business / MSME Loan</option>
+              <option value="Home / LAP">Home Loan / Loan Against Property</option>
+              <option value="Credit Card / BNPL">Credit Card / BNPL</option>
+              <option value="New Car Loan">New Car Loan</option>
+              <option value="Used Car Loan">Used / Old Car Loan</option>
+              <option value="New Bike Loan">New Bike / Two-Wheeler Loan</option>
+              <option value="Used Bike Loan">Used / Old Bike Loan</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="loanAmount">Loan Amount Required (₹) *</label>
+            <input
+              type="number"
+              id="loanAmount"
+              min="10000"
+              required
+              placeholder="e.g., 500000"
+            />
+          </div>
+
+          <div class="field" id="vehicleExtraField" style="display: none;">
+            <label for="rcOrDealer">Vehicle RC No. (Used) / Dealer &amp; City (New)</label>
+            <input
+              type="text"
+              id="rcOrDealer"
+              placeholder="e.g., JH01CX4521 or Authorized Dealer City"
+            />
+          </div>
+
+          <div class="field full-width">
+            <label class="checkbox-label">
+              <input type="checkbox" id="explicitConsent" required />
+              <span>
+                I confirm explicit borrower consent for credit bureau soft check, KYC &amp; application sharing
+                with partner RBI-registered Banks/NBFCs, and acceptance of Adijhar Finance Connector Payout &amp;
+                Clawback Terms.
+              </span>
+            </label>
+          </div>
+
+          <div class="field full-width">
+            <button type="submit" class="btn btn-gold">Submit File Under My Employee ID</button>
+          </div>
+        </form>
+
+        <!-- Agent's Punched Files -->
+        <div class="dash-files-wrap">
+          <h3 class="sub-section-heading">My Punched Files &amp; Status</h3>
+          <div id="filesList" class="files-list">
+            <p class="muted">No files punched under your Employee ID yet.</p>
           </div>
         </div>
-
-        <div class="field full-width">
-          <label class="checkbox-label">
-            <input type="checkbox" id="explicitConsent" required />
-            <span>
-              I confirm explicit borrower consent for credit bureau soft check, KYC &amp; application sharing
-              with partner RBI-registered Banks/NBFCs, and acceptance of Adijhar Finance Connector Payout &amp;
-              Clawback Terms (cooling-off cancellation / FPD adjustments).
-            </span>
-          </label>
-        </div>
-
-        <div class="field full-width">
-          <button type="submit" class="btn btn-gold">Punch File to Adijhar Partner Desk</button>
-        </div>
-      </form>
+      </div>
     </section>
 
-    <!-- Punched Files Tracker -->
-    <section id="ledger" class="card">
-      <div class="section-head">
-        <div>
-          <span class="tag-label">LIVE LEDGER</span>
-          <h2>Punched Files &amp; Set Commission Tracker</h2>
-        </div>
-      </div>
-      <div id="filesList" class="files-list">
-        <p class="muted">No files punched yet. Punch a file above to see it in the tracker.</p>
-      </div>
-    </section>
-
-    <!-- RBI & Play Store Compliance -->
+    <!-- RBI & Play Store Compliance (Grievance Officer auto-syncs from Admin) -->
     <section id="compliance" class="card">
       <div class="section-head">
         <div>
-          <span class="tag-label">GOVERNANCE</span>
+          <span class="tag-label">GOVERNANCE &amp; GRIEVANCE</span>
           <h2>Adijhar India Private Limited — RBI &amp; Play Store Compliance</h2>
         </div>
       </div>
@@ -260,9 +519,12 @@
           <strong>Payout &amp; Clawback Policy:</strong> Partner commissions are settled post lender/aggregator
           payout realization and are subject to applicable TDS and cooling-off/clawback rules.
         </li>
-        <li>
-          <strong>Grievance Redressal Officer:</strong> [Officer Name] | grievance@adijhar.com |
-          +91-XXXXXXXXXX | [Registered Office Address, India].
+        <li id="publicGrievanceDisplay">
+          <strong>Grievance Redressal Officer:</strong>
+          <span id="dispOfficerName">[Officer Name]</span> |
+          <span id="dispOfficerEmail">grievance@adijhar.com</span> |
+          <span id="dispOfficerPhone">+91-XXXXXXXXXX</span> |
+          <span id="dispOfficerAddress">[Registered Office Address, India]</span>
         </li>
       </ul>
     </section>
@@ -270,12 +532,15 @@
 
   <footer class="footer">
     <div class="container footer-flex">
-      <span>© Adijhar India Private Limited (adijhar.com) • Adijhar Finance</span>
+      <div class="footer-brand">
+        <img id="footerLogoImg" src="logo.png" alt="Adijhar Logo" class="footer-logo-img" />
+        <span>© Adijhar India Private Limited (adijhar.com) • Adijhar Finance</span>
+      </div>
       <span>61+ Days Tenure • Indicative APR 10%–35% p.a.</span>
     </div>
   </footer>
 
-  <!-- Zaroori ho to apna live backend URL yahan set karein -->
+  <!-- Live Node.js Backend URL set karna ho to niche wali line uncomment karein -->
   <!-- <script>window.ADIJHAR_API_URL = "https://your-backend-url.onrender.com";</script> -->
   <script src="app.js"></script>
 </body>
