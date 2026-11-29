@@ -3,357 +3,701 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adijhar Finance | Digital Lending & Partner Portal — Adijhar India Private Limited</title>
+  <title>Adijhar Finance | Corporate Digital Lending &amp; Partner Portal — Adijhar India Private Limited</title>
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script>
     window.ADIJHAR_API_URL = "https://adijhar-finance-backend.onrender.com";
   </script>
 </head>
 <body>
-  <!-- Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand-wrap" id="brandTapTarget" title="Adijhar Finance">
-        <img id="brandLogoImg" src="" alt="Adijhar Finance Logo" class="brand-logo hidden" />
+  <!-- HOME VIEW (Public + Partner / Admin Entry) -->
+  <div id="homeView">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-wrap" id="brandTapTarget" title="Tap 5 times for Admin Control">
+          <img id="brandLogoImg" src="" alt="Adijhar Finance Logo" class="brand-logo hidden" />
+          <div>
+            <h1 class="brand-title">Adijhar Finance</h1>
+            <span class="brand-sub">Adijhar India Private Limited • adijhar.com</span>
+          </div>
+        </div>
+        <nav class="header-actions">
+          <a href="#partners-180-section" class="nav-link">Our Partners 180+</a>
+          <a href="#loan-products" class="nav-link">Loans &amp; Car Finder</a>
+          <a href="#grievance-section" class="nav-link">RBI &amp; GRO</a>
+          <button id="openAgentPortalBtn" class="btn btn-primary" type="button">Agent Login / Sign Up</button>
+          <button id="openAdminPortalBtn" class="btn btn-outline" type="button">Admin Desk</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge-pill">RBI Digital Lending Compliant LSP • Corporate Partner Network</span>
+          <h2>Institutional Loan Origination, Transparent Payouts &amp; Instant PDF File Desk</h2>
+          <p>
+            Work with 180+ Indian banks and NBFCs, view real bank lending terms and category payouts before
+            punching, and generate complete application PDFs for admin processing.
+          </p>
+          <div class="hero-cta-row">
+            <button id="heroJoinAgentBtn" class="btn btn-primary" type="button">Open Agent Workspace</button>
+            <a href="#partners-180-section" class="btn btn-outline">Browse 180+ Partners</a>
+          </div>
+        </div>
+
+        <div class="hero-advisors">
+          <div class="advisor-card">
+            <img
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&amp;fit=crop&w=500&q=80"
+              alt="Senior Credit Advisor"
+            />
+            <div class="advisor-info">
+              <strong>Rohan Verma</strong>
+              <span>Head — Retail, MSME &amp; Auto Credit</span>
+            </div>
+          </div>
+          <div class="advisor-card">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&w=500&q=80"
+              alt="Compliance & Partner Specialist"
+            />
+            <div class="advisor-info">
+              <strong>Priya Sharma</strong>
+              <span>Partner Onboarding &amp; KFS Desk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Our Partners 180+ (Original Brand Colours + Logo Badges + Click to Open Multi-Step Form) -->
+    <section id="partners-180-section" class="partners-strip">
+      <div class="container partners-top-bar">
         <div>
-          <h1 class="brand-title">Adijhar Finance</h1>
-          <span class="brand-sub">An Initiative by Adijhar India Private Limited • adijhar.com</span>
+          <span class="badge-accent">Our Partners 180+</span>
+          <h3>Regulated Banks &amp; RBI-Registered NBFCs</h3>
+          <p class="muted-text">Click any bank or finance partner to view real terms, payout % and start step-by-step loan punching.</p>
         </div>
-      </div>
-      <nav class="header-actions">
-        <a href="#loan-products" class="nav-link">Loan Products</a>
-        <a href="#grievance-section" class="nav-link">Grievance & RBI Policy</a>
-        <button id="openPartnerModalBtn" class="btn btn-primary">Partner / Agent Login</button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero-section">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <span class="badge-pill">100% RBI Digital Lending Compliant LSP</span>
-        <h2>Fast, Transparent Loans &amp; Verified Partner Network Across India</h2>
-        <p>
-          Compare regulated banks and NBFCs with full Key Fact Statement (KFS) &amp; APR transparency.
-          Direct bank-to-borrower disbursal with zero hidden charges.
-        </p>
-        <div class="hero-cta-row">
-          <a href="#loan-products" class="btn btn-primary">Explore Loan Options</a>
-          <button id="heroAgentBtn" class="btn btn-outline">Join as DSA / Loan Partner</button>
+        <div class="partner-filter-wrap">
+          <input type="text" id="partnerSearchInput" placeholder="Search bank or NBFC (e.g. HDFC, SBI, Bajaj, Cholamandalam)..." />
         </div>
       </div>
 
-      <!-- Advisory Team Photos -->
-      <div class="hero-advisors">
-        <div class="advisor-card">
-          <img
-            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80"
-            alt="Senior Male Loan Advisor"
-          />
-          <div class="advisor-info">
-            <strong>Rohan Verma</strong>
-            <span>Senior Credit &amp; Business Loan Advisor</span>
+      <div class="marquee-wrapper">
+        <div id="partnersMarqueeTrack" class="marquee-track"></div>
+      </div>
+
+      <div class="container">
+        <div id="partnersDirectoryGrid" class="partners-directory-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. Loan Categories & Car Company / Model Search + Dropdown -->
+    <section id="loan-products" class="section-block soft-surface-alt">
+      <div class="container">
+        <div class="section-head">
+          <h3>Loan Categories, Live Agent Payout % &amp; Car Model Finder</h3>
+          <p>Check category commission rates set by Admin and explore car companies &amp; models with search.</p>
+        </div>
+
+        <div id="categoryRatesGrid" class="products-grid"></div>
+
+        <!-- Car Loan Company & Model Selector + Search -->
+        <div id="carFinderBox" class="card-box mt-24">
+          <div class="car-finder-head">
+            <div>
+              <h4>Car Loan Vehicle Company &amp; Model Selector</h4>
+              <p class="muted-text">Select a car manufacturer, search any model, and open step-by-step file punching.</p>
+            </div>
+            <span class="badge-pill dark-pill">Auto Finance Catalogue</span>
           </div>
-        </div>
-        <div class="advisor-card">
-          <img
-            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80"
-            alt="Senior Female Loan Advisor"
-          />
-          <div class="advisor-info">
-            <strong>Priya Sharma</strong>
-            <span>Home &amp; Personal Finance Specialist</span>
+
+          <div class="form-grid mt-12">
+            <div class="form-group">
+              <label for="carMakeSelect">Select Car Company / Make</label>
+              <select id="carMakeSelect"></select>
+            </div>
+            <div class="form-group">
+              <label for="carModelSearchInput">Search Car Model</label>
+              <input type="text" id="carModelSearchInput" placeholder="Type model name (e.g. Creta, Swift, Nexon, Innova)..." />
+            </div>
+            <div class="form-group">
+              <label for="carModelSelect">Select Car Model (Dropdown)</label>
+              <select id="carModelSelect"></select>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Smooth Slow-Scrolling Banking Partners Strip -->
-  <section class="partners-strip">
-    <div class="container">
-      <p class="strip-label">Regulated Lending Partners (Banks &amp; RBI-Registered NBFCs)</p>
-    </div>
-    <div class="marquee-wrapper">
-      <div class="marquee-track">
-        <span>HDFC Bank</span>
-        <span>ICICI Bank</span>
-        <span>State Bank of India (SBI)</span>
-        <span>Axis Bank</span>
-        <span>Kotak Mahindra Bank</span>
-        <span>Bajaj Finserv</span>
-        <span>Tata Capital</span>
-        <span>IDFC FIRST Bank</span>
-        <span>IndusInd Bank</span>
-        <span>Yes Bank</span>
-        <span>Piramal Finance</span>
-        <span>L&amp;T Finance</span>
-        <!-- Duplicate for seamless loop -->
-        <span>HDFC Bank</span>
-        <span>ICICI Bank</span>
-        <span>State Bank of India (SBI)</span>
-        <span>Axis Bank</span>
-        <span>Kotak Mahindra Bank</span>
-        <span>Bajaj Finserv</span>
-        <span>Tata Capital</span>
-        <span>IDFC FIRST Bank</span>
-        <span>IndusInd Bank</span>
-        <span>Yes Bank</span>
-        <span>Piramal Finance</span>
-        <span>L&amp;T Finance</span>
+          <div id="carModelPreview" class="car-preview-bar hidden"></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+    <!-- 3. Step-by-Step Bank Loan Punching Wizard + PDF Export -->
+    <section id="bankWizardSection" class="section-block hidden">
+      <div class="container">
+        <div class="card-box">
+          <div class="wizard-top">
+            <div>
+              <span class="badge-pill dark-pill" id="wizardPartnerBadge">Selected Partner</span>
+              <h3 id="wizardBankTitle">Step-by-Step Loan Application</h3>
+              <p id="wizardBankMeta" class="muted-text"></p>
+            </div>
+            <button id="closeWizardBtn" class="btn btn-outline" type="button">Close Form</button>
+          </div>
 
-  <!-- Loan Products & KFS Transparency -->
-  <section id="loan-products" class="section-block">
-    <div class="container">
-      <div class="section-head">
-        <h3>Loan Categories &amp; Transparent Terms</h3>
-        <p>Minimum tenure 61 days to 240 months • Direct RE disbursal • Full KFS provided before signing</p>
-      </div>
-      <div class="products-grid">
-        <div class="product-card">
-          <h4>Personal Loan</h4>
-          <p>₹25,000 – ₹25,00,000 • Tenure: 3 to 60 Months • APR: 10.75% – 24%</p>
-          <button class="btn btn-outline apply-btn" data-product="Personal Loan">Apply / Check Eligibility</button>
-        </div>
-        <div class="product-card">
-          <h4>Business &amp; MSME Loan</h4>
-          <p>₹50,000 – ₹75,00,000 • Tenure: 6 to 60 Months • APR: 12% – 26%</p>
-          <button class="btn btn-outline apply-btn" data-product="Business Loan">Apply / Check Eligibility</button>
-        </div>
-        <div class="product-card">
-          <h4>Home &amp; Loan Against Property</h4>
-          <p>₹5,00,000 – ₹5,00,00,000 • Tenure: 12 to 240 Months • APR: 8.40% – 14%</p>
-          <button class="btn btn-outline apply-btn" data-product="Home / LAP Loan">Apply / Check Eligibility</button>
-        </div>
-        <div class="product-card">
-          <h4>Car &amp; Commercial Vehicle Loan</h4>
-          <p>₹1,00,000 – ₹1,00,00,000 • Tenure: 12 to 84 Months • APR: 9.25% – 16.5%</p>
-          <button class="btn btn-outline apply-btn" data-product="Car / Vehicle Loan">Apply / Check Eligibility</button>
-        </div>
-      </div>
-    </div>
-  </section>
+          <!-- Step Indicators -->
+          <div class="stepper-bar">
+            <button type="button" class="step-chip active" data-step-btn="1">1. Personal &amp; KYC</button>
+            <button type="button" class="step-chip" data-step-btn="2">2. Loan &amp; Income</button>
+            <button type="button" class="step-chip" data-step-btn="3">3. Documents &amp; PDF</button>
+          </div>
 
-  <!-- Agent / Partner Portal Section -->
-  <section id="partner-portal" class="section-block bg-soft">
-    <div class="container">
-      <div class="section-head">
-        <h3>Verified Agent / DSA Partner Desk</h3>
-        <p>One-Time KYC Registration • Auto-Generated Employee ID (AF-EMP-XXXX) • Real-Time File Punching</p>
-      </div>
+          <form id="stepLoanWizardForm">
+            <!-- Step 1: Personal Details -->
+            <div id="wizardStep1" class="wizard-step">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Agent Employee ID (Optional if not logged in)</label>
+                  <input type="text" id="wizAgentEmpId" placeholder="e.g. AF-EMP-1001" />
+                </div>
+                <div class="form-group">
+                  <label>Borrower Full Name *</label>
+                  <input type="text" id="wizCustName" required />
+                </div>
+                <div class="form-group">
+                  <label>Borrower Mobile *</label>
+                  <input type="tel" id="wizCustMobile" required />
+                </div>
+                <div class="form-group">
+                  <label>Borrower Email</label>
+                  <input type="email" id="wizCustEmail" />
+                </div>
+                <div class="form-group">
+                  <label>Borrower PAN *</label>
+                  <input type="text" id="wizCustPan" maxlength="10" required />
+                </div>
+                <div class="form-group">
+                  <label>Aadhaar Last 4 / VID Ref *</label>
+                  <input type="text" id="wizCustAadhaar" required />
+                </div>
+              </div>
+              <div class="wizard-nav-row">
+                <button type="button" id="nextToStep2Btn" class="btn btn-primary">Next: Loan &amp; Income</button>
+              </div>
+            </div>
 
-      <!-- Auth Box (Shown when logged out) -->
-      <div id="agentAuthBox" class="card-box">
+            <!-- Step 2: Loan & Employment Details -->
+            <div id="wizardStep2" class="wizard-step hidden">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Loan Category *</label>
+                  <select id="wizLoanCategory">
+                    <option value="Personal Loan">Personal Loan</option>
+                    <option value="Business Loan">Business Loan</option>
+                    <option value="Home Loan">Home Loan</option>
+                    <option value="Loan Against Property">Loan Against Property</option>
+                    <option value="Car Loan">Car Loan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Requested Loan Amount (₹) *</label>
+                  <input type="number" id="wizLoanAmount" min="10000" required />
+                </div>
+                <div class="form-group">
+                  <label>Monthly Income / Salary (₹) *</label>
+                  <input type="number" id="wizMonthlyIncome" min="5000" required />
+                </div>
+                <div class="form-group">
+                  <label>Selected Car Make &amp; Model (For Car Loan)</label>
+                  <input type="text" id="wizCarSelection" placeholder="Auto-filled from Car Finder or type model" />
+                </div>
+                <div class="form-group">
+                  <label>Expected Agent Commission</label>
+                  <input type="text" id="wizExpectedPayout" readonly />
+                </div>
+              </div>
+              <div class="wizard-nav-row">
+                <button type="button" id="backToStep1Btn" class="btn btn-outline">Back</button>
+                <button type="button" id="nextToStep3Btn" class="btn btn-primary">Next: Documents &amp; Submit</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Documents Upload & PDF Generation -->
+            <div id="wizardStep3" class="wizard-step hidden">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Salary Slip / ITR / Bank Statement</label>
+                  <input type="file" id="wizDocIncome" accept=".pdf,image/*" />
+                </div>
+                <div class="form-group">
+                  <label>PAN / Aadhaar / Address / RC Document</label>
+                  <input type="file" id="wizDocKyc" accept=".pdf,image/*" />
+                </div>
+                <div class="form-group full-span">
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="wizConsentCheck" required />
+                    <span>Borrower explicit consent verified for KFS, credit bureau check, and partner bank processing.</span>
+                  </label>
+                </div>
+              </div>
+              <div class="wizard-nav-row">
+                <button type="button" id="backToStep2Btn" class="btn btn-outline">Back</button>
+                <button type="submit" class="btn btn-primary">Submit File &amp; Generate Admin PDF</button>
+              </div>
+              <div id="wizardResultBox" class="result-banner hidden"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer & Grievance Redressal Officer -->
+    <footer id="grievance-section" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>RBI Digital Lending Compliance</h4>
+          <p>
+            Adijhar Finance operates as a Lending Service Provider (LSP) for Adijhar India Private Limited.
+            All loans are disbursed directly by Regulated Entities (Banks / RBI-registered NBFCs).
+          </p>
+        </div>
+        <div>
+          <h4>Grievance Redressal Officer (GRO)</h4>
+          <p><strong>Name:</strong> <span id="groNameDisplay">Nodal Grievance Officer</span></p>
+          <p><strong>Email:</strong> <span id="groEmailDisplay">grievance@adijhar.com</span></p>
+          <p><strong>Phone:</strong> <span id="groPhoneDisplay">+91 7978895193</span></p>
+          <p><strong>Address:</strong> <span id="groAddressDisplay">Ranchi, Jharkhand, India</span></p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© 2026 Adijhar India Private Limited (adijhar.com). All Rights Reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 4. SEPARATE AGENT PAGE (Login / Sign Up + Dedicated Agent Workspace) -->
+  <div id="agentPageView" class="portal-page hidden">
+    <header class="portal-topbar">
+      <div class="container header-inner">
+        <div>
+          <span class="badge-pill">Agent / DSA Portal</span>
+          <h2>Adijhar Finance • Partner Workspace</h2>
+        </div>
+        <div class="header-actions">
+          <button id="agentBackHomeBtn" class="btn btn-outline" type="button">Back to Main Site</button>
+          <button id="agentPageLogoutBtn" class="btn btn-primary hidden" type="button">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container portal-body">
+      <!-- Agent Auth Card -->
+      <div id="agentAuthCard" class="card-box auth-card">
         <div class="tab-bar">
-          <button id="showLoginTabBtn" class="tab-btn active">Agent Sign In</button>
-          <button id="showSignupTabBtn" class="tab-btn">New Agent Sign Up (One-Time)</button>
+          <button type="button" id="tabAgentLogin" class="tab-btn active">Agent Sign In</button>
+          <button type="button" id="tabAgentSignup" class="tab-btn">New Agent Registration</button>
         </div>
 
-        <!-- Login Form -->
         <form id="agentLoginForm" class="form-grid">
           <div class="form-group">
             <label>Employee ID, Mobile, or Email</label>
-            <input type="text" id="loginIdentifier" placeholder="e.g. AF-EMP-1001 or 9876543210" required />
+            <input type="text" id="loginIdentifier" placeholder="AF-EMP-1001 or Mobile" required />
           </div>
           <div class="form-group">
             <label>Password</label>
-            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            <input type="password" id="loginPassword" required />
           </div>
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Sign In to Partner Desk</button>
+            <button type="submit" class="btn btn-primary">Sign In</button>
           </div>
           <p id="loginFeedback" class="feedback-msg"></p>
         </form>
 
-        <!-- One-Time Sign Up Form -->
         <form id="agentSignupForm" class="form-grid hidden">
           <div class="form-group">
-            <label>Full Name (As per PAN)</label>
-            <input type="text" id="signupName" placeholder="Enter full name" required />
+            <label>Full Name (As per PAN) *</label>
+            <input type="text" id="signupName" required />
           </div>
           <div class="form-group">
-            <label>Mobile Number</label>
-            <input type="tel" id="signupMobile" placeholder="10-digit mobile number" required />
+            <label>Mobile Number *</label>
+            <input type="tel" id="signupMobile" required />
           </div>
           <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" id="signupEmail" placeholder="agent@example.com" required />
+            <label>Email Address *</label>
+            <input type="email" id="signupEmail" required />
           </div>
           <div class="form-group">
-            <label>City &amp; State</label>
-            <input type="text" id="signupCity" placeholder="e.g. Ranchi, Jharkhand" required />
+            <label>State *</label>
+            <select id="signupState" required></select>
           </div>
           <div class="form-group">
-            <label>PAN Number</label>
-            <input type="text" id="signupPan" placeholder="ABCDE1234F" maxlength="10" required />
+            <label>District *</label>
+            <select id="signupDistrict" required></select>
           </div>
           <div class="form-group">
-            <label>Aadhaar Reference / Last 4 Digits</label>
-            <input type="text" id="signupAadhaar" placeholder="Last 4 digits or VID ref" required />
+            <label>City *</label>
+            <select id="signupCity" required></select>
           </div>
           <div class="form-group">
-            <label>Payout Bank Account / UPI ID</label>
-            <input type="text" id="signupBankUpi" placeholder="name@upi or Account + IFSC" required />
+            <label>PAN Number *</label>
+            <input type="text" id="signupPan" maxlength="10" required />
           </div>
           <div class="form-group">
-            <label>Create Password</label>
-            <input type="password" id="signupPassword" placeholder="Minimum 6 characters" required />
+            <label>Aadhaar Reference / Last 4 Digits *</label>
+            <input type="text" id="signupAadhaar" required />
+          </div>
+          <div class="form-group">
+            <label>KYC Payout Bank Account / UPI ID *</label>
+            <input type="text" id="signupBankUpi" placeholder="Locked for payouts after KYC approval" required />
+          </div>
+          <div class="form-group">
+            <label>Create Password *</label>
+            <input type="password" id="signupPassword" required />
           </div>
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Complete One-Time Registration</button>
+            <button type="submit" class="btn btn-primary">Register &amp; Submit KYC</button>
           </div>
           <p id="signupFeedback" class="feedback-msg"></p>
         </form>
       </div>
 
-      <!-- Logged-In Agent Dashboard -->
-      <div id="agentDashboardBox" class="card-box hidden">
-        <div class="dash-header">
-          <div>
-            <span class="emp-badge" id="dashEmpId">AF-EMP-1001</span>
-            <h4 id="dashAgentName">Agent Name</h4>
-            <p id="dashAgentMeta">Mobile • City • Payout UPI</p>
+      <!-- Logged-In Agent Workspace with Sidebar Navigation -->
+      <div id="agentWorkspaceShell" class="workspace-shell hidden">
+        <aside class="workspace-sidebar card-box">
+          <div class="agent-summary-box">
+            <img id="agentAvatarImg" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Agent Photo" class="agent-avatar" />
+            <div>
+              <span class="emp-badge" id="agentEmpBadge">AF-EMP-1001</span>
+              <h4 id="agentSideName">Agent Name</h4>
+              <span id="agentKycStatusBadge" class="kyc-pill kyc-pending">KYC Status: Pending Approval</span>
+            </div>
           </div>
-          <button id="agentLogoutBtn" class="btn btn-outline">Sign Out</button>
+
+          <nav class="side-nav-list">
+            <button type="button" class="side-nav-btn active" data-agent-tab="dashboard">Dashboard &amp; Tracker</button>
+            <button type="button" class="side-nav-btn" data-agent-tab="punch">Punch File &amp; Docs</button>
+            <button type="button" class="side-nav-btn" data-agent-tab="earnings">Earnings &amp; Withdrawal</button>
+            <button type="button" class="side-nav-btn" data-agent-tab="profile">Profile &amp; KYC</button>
+          </nav>
+        </aside>
+
+        <main class="workspace-main">
+          <!-- Sub-page 1: Dashboard & 6 Tracking Cards -->
+          <section id="agentSubDashboard" class="card-box">
+            <div class="section-head-row">
+              <div>
+                <h3>Agent Loan Tracker Dashboard</h3>
+                <p class="muted-text">Click any stage card to filter your punched files.</p>
+              </div>
+              <button type="button" id="agentFilterResetBtn" class="btn btn-outline">Show All Files</button>
+            </div>
+
+            <div id="agentStageCardsGrid" class="stats-grid-6"></div>
+
+            <div class="table-wrap mt-20">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>File ID</th>
+                    <th>Customer</th>
+                    <th>Partner &amp; Product</th>
+                    <th>Amount (₹)</th>
+                    <th>Est. Commission</th>
+                    <th>Stage</th>
+                    <th>Docs / Action</th>
+                  </tr>
+                </thead>
+                <tbody id="agentFilesBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Sub-page 2: Punch File + Car Finder + Salary Slip / Docs Upload -->
+          <section id="agentSubPunch" class="card-box hidden">
+            <h3>Punch New Loan File &amp; Upload Documents</h3>
+            <p id="agentPunchLockNote" class="muted-text mb-12"></p>
+            <form id="agentPunchForm" class="form-grid">
+              <div class="form-group">
+                <label>Partner Bank / NBFC *</label>
+                <select id="apPartnerSelect"></select>
+              </div>
+              <div class="form-group">
+                <label>Loan Category *</label>
+                <select id="apCategorySelect">
+                  <option value="Personal Loan">Personal Loan</option>
+                  <option value="Business Loan">Business Loan</option>
+                  <option value="Home Loan">Home Loan</option>
+                  <option value="Loan Against Property">Loan Against Property</option>
+                  <option value="Car Loan">Car Loan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Customer Name *</label>
+                <input type="text" id="apCustName" required />
+              </div>
+              <div class="form-group">
+                <label>Customer Mobile *</label>
+                <input type="tel" id="apCustMobile" required />
+              </div>
+              <div class="form-group">
+                <label>Customer PAN *</label>
+                <input type="text" id="apCustPan" maxlength="10" required />
+              </div>
+              <div class="form-group">
+                <label>Loan Amount (₹) *</label>
+                <input type="number" id="apLoanAmount" min="10000" required />
+              </div>
+              <div class="form-group">
+                <label>Car Make &amp; Model (If Car Loan)</label>
+                <input type="text" id="apCarModel" placeholder="e.g. Maruti Suzuki Brezza" />
+              </div>
+              <div class="form-group">
+                <label>Expected Commission Preview</label>
+                <input type="text" id="apCommissionPreview" readonly />
+              </div>
+              <div class="form-group">
+                <label>Salary Slip / Income Proof</label>
+                <input type="file" id="apDocSalary" accept=".pdf,image/*" />
+              </div>
+              <div class="form-group">
+                <label>KYC / Loan Supporting Doc</label>
+                <input type="file" id="apDocExtra" accept=".pdf,image/*" />
+              </div>
+              <div class="form-group full-span">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="apConsent" required />
+                  <span>Borrower consent obtained and verified.</span>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Punch File &amp; Generate PDF</button>
+              </div>
+              <p id="apFeedback" class="feedback-msg"></p>
+            </form>
+          </section>
+
+          <!-- Sub-page 3: Earnings Table + Locked KYC Bank + Withdrawal Request & History -->
+          <section id="agentSubEarnings" class="card-box hidden">
+            <div class="earnings-top-grid">
+              <div class="balance-card">
+                <span>Available Withdrawal Balance</span>
+                <h3 id="agentAvailableBalance">₹0</h3>
+                <small id="agentTotalEarnedText">Total Earned: ₹0 • Withdrawn: ₹0</small>
+              </div>
+              <div class="balance-card">
+                <span>Locked KYC Payout Account</span>
+                <strong id="agentLockedBankText">Not Set</strong>
+                <small>New bank accounts cannot be added here; uses KYC-verified account.</small>
+              </div>
+            </div>
+
+            <form id="agentWithdrawForm" class="form-grid mt-20">
+              <div class="form-group">
+                <label>Withdrawal Amount (₹)</label>
+                <input type="number" id="withdrawAmountInput" min="100" placeholder="Enter amount to withdraw" required />
+              </div>
+              <div class="form-group">
+                <label>Payout Mode (Locked KYC Account)</label>
+                <input type="text" id="withdrawLockedAccountField" readonly />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Request Withdrawal</button>
+              </div>
+              <p id="withdrawFeedback" class="feedback-msg"></p>
+            </form>
+
+            <h4 class="mt-24">Earnings Ledger</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>File ID</th>
+                    <th>Category</th>
+                    <th>Loan Amount (₹)</th>
+                    <th>Rate (%)</th>
+                    <th>Earning (₹)</th>
+                    <th>Payout Status</th>
+                  </tr>
+                </thead>
+                <tbody id="agentEarningsTableBody"></tbody>
+              </table>
+            </div>
+
+            <h4 class="mt-24">Withdrawal &amp; Monthly Payout History</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date &amp; Time</th>
+                    <th>Amount (₹)</th>
+                    <th>KYC Account</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="agentWithdrawHistoryBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Sub-page 4: Profile, Photo Upload, Password Change & KYC Submission -->
+          <section id="agentSubProfile" class="card-box hidden">
+            <h3>Agent Profile, Photo, Password &amp; KYC</h3>
+            <form id="agentProfileKycForm" class="form-grid mt-12">
+              <div class="form-group">
+                <label>Passport-Size Profile Photo</label>
+                <input type="file" id="agentPhotoInput" accept="image/*" />
+              </div>
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="profName" required />
+              </div>
+              <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="profMobile" required />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="profEmail" required />
+              </div>
+              <div class="form-group">
+                <label>Change Password (Optional)</label>
+                <input type="password" id="profNewPassword" placeholder="Leave blank to keep current password" />
+              </div>
+              <div class="form-group">
+                <label>PAN Number</label>
+                <input type="text" id="profPan" maxlength="10" required />
+              </div>
+              <div class="form-group">
+                <label>Aadhaar Reference</label>
+                <input type="text" id="profAadhaar" required />
+              </div>
+              <div class="form-group">
+                <label>Bank Account / UPI for Payouts</label>
+                <input type="text" id="profBankUpi" required />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Profile &amp; Submit KYC for Admin Approval</button>
+              </div>
+              <p id="profileSaveFeedback" class="feedback-msg"></p>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. SEPARATE ADMIN PAGE (Corporate Admin Dashboard, Stage & Payout Controls, Commission % & PDF Download) -->
+  <div id="adminPageView" class="portal-page hidden">
+    <header class="portal-topbar admin-topbar">
+      <div class="container header-inner">
+        <div>
+          <span class="badge-pill">Corporate Admin Desk</span>
+          <h2>Adijhar Finance • Executive Control Dashboard</h2>
         </div>
-
-        <hr class="divider" />
-
-        <h4>Punch New Customer Loan File</h4>
-        <form id="punchFileForm" class="form-grid">
-          <div class="form-group">
-            <label>Customer Full Name</label>
-            <input type="text" id="custName" placeholder="Borrower name" required />
-          </div>
-          <div class="form-group">
-            <label>Customer Mobile</label>
-            <input type="tel" id="custMobile" placeholder="10-digit mobile" required />
-          </div>
-          <div class="form-group">
-            <label>Customer PAN</label>
-            <input type="text" id="custPan" placeholder="ABCDE1234F" maxlength="10" required />
-          </div>
-          <div class="form-group">
-            <label>Loan Category</label>
-            <select id="custProduct" required>
-              <option value="Personal Loan">Personal Loan</option>
-              <option value="Business Loan">Business Loan</option>
-              <option value="Home Loan">Home Loan</option>
-              <option value="Loan Against Property">Loan Against Property</option>
-              <option value="Car / Vehicle Loan">Car / Vehicle Loan</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Requested Loan Amount (₹)</label>
-            <input type="number" id="custAmount" placeholder="e.g. 500000" min="10000" required />
-          </div>
-          <div class="form-group">
-            <label>Vehicle RC / Dealer / Property Note (Optional)</label>
-            <input type="text" id="custRcDealer" placeholder="Optional reference" />
-          </div>
-          <div class="form-group full-span">
-            <label class="checkbox-row">
-              <input type="checkbox" id="custConsent" required />
-              <span>I confirm explicit borrower consent has been obtained for sharing this loan application with RBI-regulated lending partners.</span>
-            </label>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Submit &amp; Punch Loan File</button>
-          </div>
-          <p id="punchFeedback" class="feedback-msg"></p>
-        </form>
-
-        <hr class="divider" />
-
-        <h4>My Punched Files &amp; Commission Ledger</h4>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>File ID</th>
-                <th>Customer</th>
-                <th>Product</th>
-                <th>Amount (₹)</th>
-                <th>Set Commission (₹)</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="agentFilesTableBody">
-              <tr><td colspan="6">No files punched yet.</td></tr>
-            </tbody>
-          </table>
+        <div class="header-actions">
+          <button id="adminBackHomeBtn" class="btn btn-outline" type="button">Back to Main Site</button>
+          <button id="adminPageLockBtn" class="btn btn-primary hidden" type="button">Lock Admin</button>
         </div>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- RBI Compliance & Grievance Redressal Officer -->
-  <footer id="grievance-section" class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <h4>RBI Digital Lending Compliance</h4>
-        <p>
-          Adijhar Finance operates strictly as a Lending Service Provider (LSP) for Adijhar India Private Limited.
-          We do not lend directly, do not collect sensitive device permissions (contacts/location), and ensure
-          100% direct disbursal from Regulated Entities (Banks/NBFCs) to the borrower's bank account.
-        </p>
-      </div>
-      <div>
-        <h4>Grievance Redressal Officer (GRO)</h4>
-        <p><strong>Officer Name:</strong> <span id="groNameDisplay">Nodal Grievance Officer</span></p>
-        <p><strong>Email:</strong> <span id="groEmailDisplay">grievance@adijhar.com</span></p>
-        <p><strong>Phone:</strong> <span id="groPhoneDisplay">+91 7978895193</span></p>
-        <p><strong>Office Address:</strong> <span id="groAddressDisplay">Ranchi, Jharkhand, India</span></p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>© 2026 Adijhar India Private Limited (adijhar.com). All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Hidden 5-Tap Admin Control Modal -->
-  <div id="adminModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>Adijhar Finance • Admin Control Center</h3>
-        <button id="closeAdminModalBtn" class="btn btn-outline">Close</button>
-      </div>
-
-      <!-- Admin Passcode Gate -->
-      <div id="adminPasscodeGate">
-        <p>Enter Admin Master Passcode to unlock controls:</p>
+    <div class="container portal-body">
+      <div id="adminLoginCard" class="card-box auth-card">
+        <h3>Admin Master Passcode</h3>
+        <p class="muted-text mb-12">Enter admin passcode to open the corporate control dashboard.</p>
         <div class="form-row-inline">
-          <input type="password" id="adminPasscodeInput" placeholder="Admin Passcode" />
-          <button id="unlockAdminBtn" class="btn btn-primary">Unlock</button>
+          <input type="password" id="adminPasscodeInput" placeholder="Enter Admin Passcode" />
+          <button id="unlockAdminBtn" class="btn btn-primary" type="button">Unlock Dashboard</button>
         </div>
         <p id="adminAuthFeedback" class="feedback-msg"></p>
       </div>
 
-      <!-- Admin Controls (Unlocked) -->
-      <div id="adminControlsBody" class="hidden">
-        <!-- 1. Live Logo Upload -->
-        <div class="admin-block">
-          <h4>1. Brand Logo Upload</h4>
-          <input type="file" id="adminLogoInput" accept="image/*" />
-        </div>
+      <div id="adminDashboardShell" class="hidden">
+        <div id="adminStageCardsGrid" class="stats-grid-6"></div>
 
-        <!-- 2. Employee ID Search & Exact Commission Controller -->
-        <div class="admin-block">
-          <h4>2. Search Employee ID &amp; Files</h4>
-          <div class="form-row-inline">
-            <input type="text" id="adminSearchEmpInput" placeholder="Enter Employee ID (e.g. AF-EMP-1001)" />
-            <button id="adminSearchEmpBtn" class="btn btn-primary">Search</button>
+        <!-- A. Agent KYC Approvals -->
+        <div class="card-box mt-24">
+          <h3>Agent KYC Verification &amp; Approval</h3>
+          <div class="table-wrap mt-12">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Emp ID</th>
+                  <th>Agent Name</th>
+                  <th>Location</th>
+                  <th>PAN / Bank</th>
+                  <th>KYC Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminKycTableBody"></tbody>
+            </table>
           </div>
-          <div id="adminEmpResultBox" class="admin-result-box"></div>
         </div>
 
-        <!-- 3. Grievance Redressal Officer Live Editor -->
-        <div class="admin-block">
-          <h4>3. Grievance Redressal Officer Details (Live Database Update)</h4>
+        <!-- B. All Punched Files, Live Stage Update & PDF Download -->
+        <div class="card-box mt-24">
+          <h3>All Punched Loan Files • Update Stage &amp; Download PDF</h3>
+          <div class="table-wrap mt-12">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>File ID</th>
+                  <th>Agent</th>
+                  <th>Customer</th>
+                  <th>Partner / Product</th>
+                  <th>Amount (₹)</th>
+                  <th>Commission (₹)</th>
+                  <th>Stage</th>
+                  <th>PDF</th>
+                </tr>
+              </thead>
+              <tbody id="adminFilesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- C. Category & Bank Commission Percentage Controller -->
+        <div class="card-box mt-24">
+          <h3>Set Agent Commission Percentage by Loan Category</h3>
+          <p class="muted-text mb-12">Set the percentage passed to agents from bank payouts; agents see this before punching.</p>
+          <div id="adminCommissionControlsGrid" class="commission-grid"></div>
+          <div class="mt-12">
+            <button type="button" id="saveCommissionRatesBtn" class="btn btn-primary">Save Commission Rates</button>
+            <span id="commissionSaveFeedback" class="feedback-msg"></span>
+          </div>
+        </div>
+
+        <!-- D. Withdrawal Requests & Monthly Payout Approval -->
+        <div class="card-box mt-24">
+          <h3>Agent Withdrawal Requests &amp; Payout Settlement</h3>
+          <div class="table-wrap mt-12">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Agent</th>
+                  <th>KYC Account</th>
+                  <th>Amount (₹)</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminWithdrawalsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- E. GRO & Brand Logo -->
+        <div class="card-box mt-24">
+          <h3>Grievance Redressal Officer &amp; Logo</h3>
+          <div class="form-group mb-12">
+            <label>Upload Brand Logo</label>
+            <input type="file" id="adminLogoInput" accept="image/*" />
+          </div>
           <form id="adminGroForm" class="form-grid">
             <div class="form-group">
               <label>Officer Name</label>
@@ -372,7 +716,7 @@
               <input type="text" id="groAddressInput" required />
             </div>
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Save Grievance Officer</button>
+              <button type="submit" class="btn btn-primary">Save GRO Settings</button>
             </div>
             <p id="groSaveFeedback" class="feedback-msg"></p>
           </form>
